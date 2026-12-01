@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, Languages, Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -22,11 +23,11 @@ export function Navbar() {
   }, []);
 
   const navItems = [
-    { label: t.nav.home, href: "#top" },
-    { label: t.nav.projects, href: "#projects" },
-    { label: t.nav.playground, href: "#playground" },
-    { label: t.nav.about, href: "#capabilities" },
-    { label: t.nav.blog, href: "#blog", external: true },
+    { label: t.nav.home, href: "/#top" },
+    { label: t.nav.projects, href: "/#projects" },
+    { label: t.nav.playground, href: "/#playground" },
+    { label: t.nav.about, href: "/#capabilities" },
+    { label: t.nav.blog, href: "/#blog", external: true },
   ];
 
   const isDark = !mounted || resolvedTheme === "dark";
@@ -41,19 +42,19 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Brand */}
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="group flex items-center gap-1.5 text-sm font-semibold tracking-wider text-[var(--fg)]"
         >
           <span className="inline-block h-2 w-2 rounded-full bg-blue-500 transition-transform duration-300 group-hover:scale-125" />
           <span>LK</span>
           <span className="text-[var(--fg-muted)] font-normal">.PORTFOLIO</span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="group inline-flex items-center gap-1 text-sm text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
@@ -62,7 +63,7 @@ export function Navbar() {
               {item.external && (
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               )}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -113,7 +114,7 @@ export function Navbar() {
           >
             <nav className="flex flex-col gap-1 px-5 py-4">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
@@ -121,7 +122,7 @@ export function Navbar() {
                 >
                   <span>{item.label}</span>
                   {item.external && <ArrowUpRight className="h-4 w-4 opacity-60" />}
-                </a>
+                </Link>
               ))}
             </nav>
           </motion.div>
