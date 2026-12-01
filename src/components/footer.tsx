@@ -18,7 +18,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-center gap-5">
           <a
-            href="https://github.com"
+            href="https://github.com/LK-Improving"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--fg)]"
